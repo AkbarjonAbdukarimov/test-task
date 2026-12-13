@@ -4,6 +4,11 @@ import { Module } from '@nestjs/common';
 import { GraphQLModule } from '@nestjs/graphql';
 import { AppResolver } from './app.resolver.js';
 import { PrismaModule } from './prisma/prisma.module.js';
+import { UserResolver } from './user/user.resolver.js';
+
+import { AccountService } from './account/account.service.js';
+import { TransactionsService } from './transactions/transactions.service.js';
+import { TransactionsResolver } from './transactions/transactions.resolver.js';
 
 @Module({
   imports: [
@@ -11,10 +16,11 @@ import { PrismaModule } from './prisma/prisma.module.js';
       driver: ApolloDriver,
       autoSchemaFile: true,
       playground: false,
+      // graphiql:   true,
       plugins: [ApolloServerPluginLandingPageLocalDefault()],
     }),
     PrismaModule,
   ],
-  providers: [AppResolver],
+  providers: [AppResolver, UserResolver, AccountService, TransactionsService, TransactionsResolver],
 })
 export class AppModule {}
